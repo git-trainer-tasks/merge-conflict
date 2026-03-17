@@ -1,6 +1,16 @@
 #include <iostream>
 
-int from_binary(int number);
+unsigned int from_binary(unsigned int number) {
+    unsigned int power = 1;
+    unsigned int result = 0;
+    while (number != 0) {
+        int digit = number % 10;
+        result += power * digit;
+        power *= 2;
+        number /= 10;
+    }
+    return result;
+}
 
 int to_binary(int number);
 
