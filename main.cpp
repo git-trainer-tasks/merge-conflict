@@ -65,7 +65,7 @@ unsigned long long add_binary(unsigned long long num1,
 }
 
 int main() {
-    std::cout << "Введите числа в двоичном виде и получите их сумму: "
+    std::cout << "Введите числа в двоичном виде, и вы получите их сумму: "
               << std::endl;
     unsigned long long number1;
     unsigned long long number2;
