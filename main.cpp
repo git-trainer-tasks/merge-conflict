@@ -12,7 +12,17 @@ unsigned int from_binary(unsigned int number) {
     return result;
 }
 
-int to_binary(int number);
+unsigned int to_binary(unsigned int number) {
+    unsigned int power = 1;
+    unsigned int result = 0;
+    while (number != 0) {
+        int digit = number % 2;
+        result += power * digit;
+        power *= 10;
+        number /= 2;
+    }
+    return result;
+}
 
 bool add_digits(bool digit1, bool digit2, bool *carry);
 
