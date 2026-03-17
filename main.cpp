@@ -4,7 +4,31 @@ unsigned long long from_binary(unsigned long long number);
 
 unsigned long long to_binary(unsigned long long number);
 
-bool add_digits(bool digit1, bool digit2, bool *carry);
+bool add_digits(bool digit1, bool digit2, bool *carry) {
+    int result_digit = 0;
+    if (digit1 == 0 && digit2 == 0) {
+        if (*carry == 1) {
+            result_digit = 1;
+        } else {
+            result_digit = 0;
+        }
+        *carry = 0;
+    } else if (digit1 + digit2 == 1) {
+        if (*carry == 1) {
+            result_digit = 0;
+        } else {
+            result_digit = 1;
+        }
+    } else if (digit1 + digit2 == 2) {
+        if (*carry == 1) {
+            result_digit = 1;
+        } else {
+            result_digit = 0;
+            *carry = 1;
+        }
+    }
+    return result_digit;
+}
 
 unsigned long long add_binary(unsigned long long num1, unsigned long long num2);
 
